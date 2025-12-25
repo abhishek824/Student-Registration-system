@@ -1,7 +1,33 @@
 let students = JSON.parse(localStorage.getItem("students")) || [];
 let editIndex = -1;
 
+const form = document.getElementById("studentForm");
+const table = document.getElementById("studentTable");
 
+const nameInput = document.getElementById("name");
+const studentIdInput = document.getElementById("studentId");
+const emailInput = document.getElementById("email");
+const contactInput = document.getElementById("contact");
+
+function renderTable() {
+  table.innerHTML = "";
+
+  students.forEach((s, index) => {
+    table.innerHTML += `
+      <tr>
+        <td class="border p-2">${s.name}</td>
+        <td class="border p-2">${s.id}</td>
+        <td class="border p-2">${s.email}</td>
+        <td class="border p-2">${s.contact}</td>
+        <td class="border p-2 space-x-1">
+          <button onclick="editStudent(${index})"
+            class="bg-blue-500 text-white px-2 py-1 rounded">Edit</button>
+          <button onclick="deleteStudent(${index})"
+            class="bg-red-500 text-white px-2 py-1 rounded">Delete</button>
+        </td>
+      </tr>`;
+  });
+}
 
 const errorBox = document.getElementById("errorMsg");
 
@@ -63,3 +89,19 @@ form.addEventListener("submit", function (e) {
 });
 
 
+function editStudent(index) {
+  const s = students[index];
+  nameInput.value = s.name;
+  studentIdInput.value = s.id;
+  emailInput.value = s.email;
+  contactInput.value = s.contact;
+  editIndex = index;
+}
+
+function deleteStudent(index) {
+  students.splice(index, 1);
+  localStorage.setItem("students", JSON.stringify(students));
+  renderTable();
+}
+
+renderTable();
