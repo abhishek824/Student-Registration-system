@@ -1,65 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Student Registration System</title>
 
-  <!-- Tailwind -->
-<link href="./src/output.css" rel="stylesheet">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration System</title>
+
+    <!-- Tailwind -->
+    <link href="./src/output.css" rel="stylesheet">
 </head>
 
 <body class="min-h-screen bg-gradient-to-r from-blue-400 via-black to-red-600">
 
-  <header class="text-center py-6 text-white">
-    <h1 class="text-3xl font-bold">Student Registration System</h1>
-    <p class="mt-2">Register, Edit and Manage Student Records</p>
-  </header>
+    <header class="text-center py-6 text-white">
+        <h1 class="text-3xl font-bold">Student Registration System</h1>
+        <p class="mt-2">Register, Edit and Manage Student Records</p>
+    </header>
 
- <main class="max-w-6xl mx-auto flex flex-col md:flex-row gap-6 px-4">
+    <main class="max-w-6xl mx-auto flex flex-col md:flex-row gap-6 px-4">
 
-  <!-- Left Section -->
-  <section class="md:w-[35%] bg-white/80 p-6 rounded-xl shadow">
-    <form id="studentForm" class="space-y-4">
-      <input type="text" id="name" placeholder="Student Name"
-        class="w-full p-2 border rounded" required>
+        <!-- Left Section -->
+        <section class="md:w-[35%] bg-white/80 p-6 rounded-xl shadow">
+            <form id="studentForm" class="space-y-4">
+                <p id="errorMsg" class="hidden text-red-600 bg-red-100 p-2 rounded text-sm">
+                </p>
+                <input type="text" id="name" placeholder="Student Name" class="w-full p-2 border rounded" required>
 
-      <input type="text" id="studentId" placeholder="Student ID"
-        class="w-full p-2 border rounded" required>
+                <input type="text" id="studentId" placeholder="Student ID" class="w-full p-2 border rounded" required>
 
-      <input type="email" id="email" placeholder="Email ID"
-        class="w-full p-2 border rounded" required>
+                <input type="email" id="email" placeholder="Email ID" class="w-full p-2 border rounded" required>
 
-      <input type="text" id="contact" placeholder="Contact Number"
-        class="w-full p-2 border rounded" required>
+                <input type="text" id="contact" placeholder="Contact Number" class="w-full p-2 border rounded" required>
 
-      <button
-        class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700">
-        Add Student
-      </button>
-    </form>
-  </section>
+                <button class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700">
+                    Add Student
+                </button>
+            </form>
+        </section>
 
-  <!-- Right Section -->
-  <section class="md:w-[65%] bg-white/80 p-6 rounded-xl shadow">
-    <div class="overflow-y-auto max-h-80">
-      <table class="w-full border text-center">
-        <thead class="bg-gray-200 sticky top-0">
-          <tr>
-            <th class="border p-2">Name</th>
-            <th class="border p-2">ID</th>
-            <th class="border p-2">Email</th>
-            <th class="border p-2">Contact</th>
-            <th class="border p-2">Actions</th>
-          </tr>
-        </thead>
-        <tbody id="studentTable"></tbody>
-      </table>
-    </div>
-  </section>
+        <!-- Right Section -->
+        <section class="md:w-[65%] bg-white/80 p-6 rounded-xl shadow">
+            <div class="overflow-y-auto max-h-80">
+                <table class="w-full border text-center">
+                    <thead class="bg-gray-200 sticky top-0">
+                        <tr>
+                            <th class="border p-2">Name</th>
+                            <th class="border p-2">ID</th>
+                            <th class="border p-2">Email</th>
+                            <th class="border p-2">Contact</th>
+                            <th class="border p-2">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable"></tbody>
+                </table>
+            </div>
+        </section>
 
-</main>
+    </main>
 
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>
